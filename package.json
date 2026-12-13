@@ -2,7 +2,17 @@
   "type": "module",
   "scripts": {
     "start": "tsx server.ts",
-    "dev": "tsx watch server.ts"
+    "dev": "tsx watch server.ts",
+    "consumer": "tsx watch consumers/taskConsumer.ts",
+    "consumer:task": "tsx watch consumers/taskConsumer.ts",
+    "consumer:tasks": "tsx watch consumers/taskConsumer.ts",
+    "consumer:user": "tsx watch consumers/userConsumer.ts",
+    "consumer:project": "tsx watch consumers/projectConsumer.ts",
+    "consumer:section": "tsx watch consumers/sectionConsumer.ts",
+    "consumer:comment": "tsx watch consumers/commentConsumer.ts",
+    "consumer:label": "tsx watch consumers/labelConsumer.ts",
+    "cleanup:counters": "tsx scripts/cleanupLegacyCounters.ts",
+    "format": "prettier --write ."
   },
   "devDependencies": {
     "@types/bcrypt": "^6.0.0",
@@ -10,6 +20,7 @@
     "@types/express": "^5.0.6",
     "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^26.1.0",
+    "prettier": "^3.9.6",
     "ts-node": "^10.9.2",
     "tsx": "^4.23.0",
     "typescript": "^6.0.3"
@@ -20,6 +31,8 @@
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
     "jsonwebtoken": "^9.0.3",
-    "mongoose": "^9.7.4"
+    "kafkajs": "^2.2.4",
+    "mongoose": "^9.7.4",
+    "redis": "^6.2.0"
   }
 }

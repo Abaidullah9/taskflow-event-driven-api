@@ -1,4 +1,6 @@
-import mongoose, { Document, Schema, Types } from "mongoose";
+import mongoose, { Schema } from 'mongoose';
+import type { Document, Types } from 'mongoose';
+import { Messages } from '../utils/helper/constants/message.js';
 
 export interface IComment extends Document {
   comment: string;
@@ -8,24 +10,18 @@ export interface IComment extends Document {
   updatedAt: Date;
 }
 
-const commentSchema = new Schema<IComment>(
+const commentSchema: Schema = new Schema(
   {
     comment: {
       type: String,
-      minlength: [3, "Name must be at least 3 characters long"],
+      minlength: [3, 'Comment must be at least 3 characters long'],
+      required: [true, Messages.MSG_COMMENT_REQUIRED],
     },
-    userId: {
-      type: Schema.Types.ObjectId,
-      ref: "User",
-      required: true,
-    },
-    taskId: {
-      type: Schema.Types.ObjectId,
-      ref: "Task",
-      required: true,
-    },
+    userId: { type: Schema.Types.ObjectId, ref: 'User', required: true },
+    taskId: { type: Schema.Types.ObjectId, ref: 'Task', required: true },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
-export default mongoose.model<IComment>("Comment", commentSchema);
+const CommentModel = mongoose.models.Comment || mongoose.model<IComment>('Comment', commentSchema);
+export default CommentModel as mongoose.Model<IComment>;

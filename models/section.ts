@@ -1,21 +1,21 @@
-import mongoose, { Document, Types } from 'mongoose';
+import mongoose, { Schema } from 'mongoose';
+import type { Document, Types } from 'mongoose';
+import { Messages } from '../utils/helper/constants/message.js';
 
 export interface ISection extends Document {
-    sectionName: string;
-    projectId: Types.ObjectId;
+  sectionName: string;
+  projectId: Types.ObjectId;
+  createdAt: Date;
+  updatedAt: Date;
 }
 
-const sectionSchema = new mongoose.Schema<ISection>({
-    sectionName: {
-        type: String,
-        trim: true,
-        required: [true, 'Please provide name']
-    },
-    projectId: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: 'Project',
-        required: true
-    }
-}, { timestamps: true })
+const sectionSchema: Schema = new Schema(
+  {
+    sectionName: { type: String, trim: true, required: [true, Messages.MSG_SECTION_NAME_REQUIRED] },
+    projectId: { type: Schema.Types.ObjectId, ref: 'Project', required: true },
+  },
+  { timestamps: true },
+);
 
-export default mongoose.model<ISection>('Section', sectionSchema);
+const SectionModel = mongoose.models.Section || mongoose.model<ISection>('Section', sectionSchema);
+export default SectionModel as mongoose.Model<ISection>;

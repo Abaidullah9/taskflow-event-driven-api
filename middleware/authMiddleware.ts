@@ -1,23 +1,27 @@
 import jwt from 'jsonwebtoken';
-import User from '../models/user.js';
+import type { Request, Response, NextFunction } from 'express';
+import { ErrorCode } from '../utils/helper/constants/enum.js';
+import { Messages } from '../utils/helper/constants/message.js';
 
-export const protect = async (req : any, res : any, next : any) => {
-    let token;
+export const protect = async (req: Request, res: Response, next: NextFunction) => {
+  let token;
 
-    if (req.headers.authorization && req.headers.authorization.startsWith('Bearer')) {
-        try {
-            token = req.headers.authorization.split(' ')[1];
-            const decoded = jwt.verify(token, process.env.JWT_SECRET || 'secret') as any;
-            req.user = await User.findById(decoded.id).select('-password');
-            if (!req.user) {
-                return res.status(401).json({ message: 'not authorized, user not found' });
-            }
-            next();
-        } catch (error) {
-            console.error(error);
-            res.status(401).json({ message: 'not authorized, token failed' });
-        }
-    } else {
-        res.status(401).json({ message: 'not authorized, no token' });
+  if (req.headers.authorization && req.headers.authorization.startsWith('Bearer')) {
+    token = req.headers.authorization.split(' ')[1];
+  }
+
+  if (token) {
+    try {
+      const decoded = jwt.verify(token, process.env.JWT_SECRET || 'supersecretjwtkey') as {
+        id: string;
+      };
+      res.locals.user = decoded;
+      next();
+    } catch (error) {
+      console.error(error);
+      res.status(ErrorCode.UNAUTHORIZED).json({ message: Messages.MSG_UNAUTHORIZED });
     }
+  } else {
+    res.status(ErrorCode.UNAUTHORIZED).json({ message: Messages.MSG_UNAUTHORIZED });
+  }
 };
